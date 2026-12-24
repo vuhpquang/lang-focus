@@ -14,7 +14,7 @@ html[data-lang-hide~="related"][data-lang-site="vnexpress"] :is(
 html[data-lang-hide~="related"][data-lang-site="tuoitre"] :is(
   .detail__related, .kbwscwl-relatedbox, #tto_chude_web, #tto_news_same, #tto_docthem_web, #cate_stat_tto_most_views),
 html[data-lang-hide~="related"][data-lang-site="thanhnien"] :is(
-  #box-detail-related, [id^="tn_detail_foryou"], [id^="tn_detail_tindocnhieu"], [id^="tn_detail_cothebanquantam"], .list__stream),
+  #box-detail-related, [id^="tn_detail_tinlienquan"], [id^="tn_detail_foryou"], [id^="tn_detail_tindocnhieu"], [id^="tn_detail_cothebanquantam"], .list__stream),
 html[data-lang-hide~="related"][data-lang-site="dantri"] main:has(#articleContent) :is(
   section:not(:has(#articleContent)):has(> .dt-bg-common-background > article),
   article:not(#articleContent):has(> article),
