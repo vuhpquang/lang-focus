@@ -22,7 +22,18 @@ function tick() {
   $("enabled").checked = LANG.isActive(local, Date.now());
 }
 
+// The address is only readable for sites we have access to; elsewhere the page is "unsupported".
+async function currentSite() {
+  try {
+    const [tab] = await api.tabs.query({ active: true, currentWindow: true });
+    return LANG.siteForHost(new URL(tab.url).hostname);
+  } catch {
+    return null;
+  }
+}
+
 async function draw(current) {
+  site = await currentSite(); // again on every draw: access may have just been granted
   const [nextLocal, raw] = await Promise.all([store.local(), site && store.site(site), renderAccess()]);
   if (!current()) return;
   local = nextLocal;
@@ -47,11 +58,4 @@ setInterval(() => {
   wasPaused = paused;
 }, 500);
 
-(async () => {
-  // The address is only readable for sites we have access to; elsewhere the page is "unsupported".
-  const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-  try {
-    site = LANG.siteForHost(new URL(tab.url).hostname);
-  } catch {}
-  await render();
-})();
+render();

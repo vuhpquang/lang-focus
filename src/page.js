@@ -91,9 +91,13 @@
   };
 
   apply();
+  let version = 0; // counts storage events, so an older read can't undo a newer change
   const load = async () => {
+    const before = version;
     try {
-      [raw, local] = await Promise.all([store.site(site), store.local()]);
+      const [nextRaw, nextLocal] = await Promise.all([store.site(site), store.local()]);
+      if (version !== before) return load();
+      [raw, local] = [nextRaw, nextLocal];
     } catch (e) {
       console.warn("[Lặng] using the default settings:", e); // keep what we have
     }
@@ -104,8 +108,11 @@
     if (area === "sync" && changes[store.key(site)]) raw = changes[store.key(site)].newValue;
     else if (area === "local") local = Object.fromEntries(["enabled", "pausedUntil"].map((k) => [k, changes[k] ? changes[k].newValue : local[k]]));
     else return;
+    version++;
     apply();
   });
-  // Timers stop while the computer sleeps, so check the pause again when the tab is back.
-  document.addEventListener("visibilitychange", () => document.hidden || apply());
+  // Timers stop while the computer sleeps, and pages kept for the Back button miss storage events:
+  // read everything again when the page is back.
+  document.addEventListener("visibilitychange", () => document.hidden || load());
+  window.addEventListener("pageshow", (e) => e.persisted && load());
 })();

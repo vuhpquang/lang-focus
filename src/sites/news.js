@@ -6,7 +6,7 @@
     vnexpress: "#box_comment_vne, .box_comment_vne",
     tuoitre: "#detail_comment",
     thanhnien: "#detail_comment, .detail__comment:not(#popupFormComment *)",
-    dantri: "section#comment",
+    dantri: "#comment",
   }[page.site];
   let button;
   page.watch(() => {

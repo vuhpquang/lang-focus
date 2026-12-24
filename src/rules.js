@@ -24,6 +24,12 @@
   const isCommentLabel = (s) => /^(comment by |reply by |bình luận dưới tên |bình luận của |phản hồi )/.test(clean(s) + " ");
   const isComposerLabel = (s) =>
     /^(write a (public )?comment|write a reply|comment as |reply (to|as) |viết bình luận|viết câu trả lời|viết phản hồi|bình luận dưới tên |phản hồi )/.test(clean(s) + " ");
+  // Which post an address shows: moving to another one hides the comments again. Some pages keep the
+  // same path and only change one of these parameters.
+  const facebookPostKey = (path, search) => {
+    const q = new URLSearchParams(search);
+    return [path, ...["fbid", "story_fbid", "v"].map((k) => q.get(k) ?? "")].join("|");
+  };
   const isFacebookHome = (path) => path === "/" || path === "/home.php";
 
   // Signed-out visitors get the "popular" feed at "/": they follow nothing, so nothing is hidden.
@@ -31,5 +37,5 @@
     /^\/(best|hot|new|top|rising)?\/?$/.test(path) && (loggedInAttr || pagetype === "home");
   const redditUnjoined = ({ home, join }) => home && join === "join";
 
-  Object.assign(LANG, { facebookUnfollowed, isActionLabel, isCommentLabel, isComposerLabel, isFacebookHome, isRedditHome, redditUnjoined });
+  Object.assign(LANG, { facebookUnfollowed, isActionLabel, isCommentLabel, isComposerLabel, facebookPostKey, isFacebookHome, isRedditHome, redditUnjoined });
 })();

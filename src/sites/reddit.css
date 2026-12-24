@@ -1,5 +1,5 @@
 html[data-lang-hide~="comments"] :is(
-  shreddit-comment-tree, shreddit-comment-tree-stats, comment-body-header, [id^="comment-tree-content-anchor"]),
+  shreddit-comment-tree, shreddit-comment-tree-stats, comment-body-header, comment-composer-host, [id^="comment-tree-content-anchor"]),
 html[data-lang-hide~="notFollowing"] [data-lang-collapsed] > :not(.lang-bar) {
   display: none !important;
 }

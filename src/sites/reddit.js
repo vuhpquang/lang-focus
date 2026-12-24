@@ -23,7 +23,9 @@
   function joinState(article) {
     const b = article.querySelector("shreddit-join-button");
     if (!b) return null;
-    const joined = b.hasAttribute("subscribed") && b.getAttribute("subscribed") !== "false";
+    const joined =
+      (b.hasAttribute("subscribed") && b.getAttribute("subscribed") !== "false") ||
+      /^(joined|leave|đã tham gia|rời)/i.test((b.shadowRoot?.textContent || b.textContent).trim());
     return joined ? "joined" : "join";
   }
 

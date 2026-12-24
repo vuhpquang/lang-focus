@@ -43,3 +43,9 @@ test("Facebook pages and labels", () => {
     assert.equal(L.isCommentLabel(s), true, s);
   for (const s of ["", null, "Post by A", "Comments are off"]) assert.equal(L.isCommentLabel(s), false);
 });
+test("Facebook: another post, another key", () => {
+  const k = L.facebookPostKey;
+  assert.notEqual(k("/photo/", "?fbid=1&set=a"), k("/photo/", "?fbid=2&set=a"));
+  assert.notEqual(k("/permalink.php", "?story_fbid=1&id=9"), k("/permalink.php", "?story_fbid=2&id=9"));
+  assert.equal(k("/a/posts/1", "?comment_id=5"), k("/a/posts/1", ""));
+});

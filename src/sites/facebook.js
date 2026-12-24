@@ -26,16 +26,17 @@
       if ((x.matches(`${NAME}, ${MESSAGE}`) || isAction(x)) && !inComments(x)) return true;
     return false;
   };
-  // The post a comment belongs to: the pop-up, the post in the feed, or the page.
+  // The post a comment belongs to: the pop-up, the post in the feed, or the page
+  // (the photo viewer has no main area).
   function postOf(el) {
-    let post = null;
-    for (let a = el.parentElement; a; a = a.parentElement) {
-      if (a.matches('[role="dialog"]')) return a;
-      if (a.matches('[role="article"]') && !isComment(a)) post = a;
-      if (a.matches('[role="main"]')) return post ?? a;
-    }
-    return post ?? document.body; // the photo viewer has no main area
+    const dialog = el.closest('[role="dialog"]');
+    if (dialog) return dialog;
+    const unit = unitOf(el.parentElement);
+    return unit && holdsPost(unit) ? unit : (el.closest('[role="main"]') ?? document.body);
   }
+
+  const isComposer = (el) => LANG.isComposerLabel(el.getAttribute("aria-label")) || LANG.isComposerLabel(el.getAttribute("aria-placeholder"));
+  const COMPOSER = '[contenteditable="true"]:is([aria-label], [aria-placeholder])';
 
   function comments() {
     if (!page.has("comments")) {
@@ -43,8 +44,13 @@
       return;
     }
     const found = [...document.querySelectorAll(COMMENT)].filter(isComment);
-    for (const box of document.querySelectorAll('[contenteditable="true"][aria-label], [contenteditable="true"][aria-placeholder]'))
-      if (LANG.isComposerLabel(box.getAttribute("aria-label")) || LANG.isComposerLabel(box.getAttribute("aria-placeholder"))) found.push(box);
+    found.push(...[...document.querySelectorAll(COMPOSER)].filter(isComposer));
+
+    // React fills and reuses nodes: a block that now holds the post, or no comment, is not a block any more.
+    for (const block of document.querySelectorAll("[data-lang-comments]"))
+      if (holdsPost(block) || !found.some((el) => block.contains(el))) delete block.dataset.langComments;
+    for (const b of document.querySelectorAll("button.lang-comments"))
+      if (!b.previousElementSibling?.matches("[data-lang-comments]:not([data-lang-shown] *)")) b.remove();
 
     for (const el of found) {
       if (el.closest("[data-lang-comments], [data-lang-shown]")) continue;
@@ -143,12 +149,13 @@
     for (const [unit, ids] of units) if (ids.size > 1 && !unit.querySelector(`${NAME}, ${MESSAGE}`)) unit.dataset.langReels = "";
   }
 
-  let path = location.pathname;
+  const postKey = () => LANG.facebookPostKey(location.pathname, location.search);
+  let key = postKey();
   page.watch(() => {
-    if (path === location.pathname) return;
-    path = location.pathname;
-    // The page and the pop-up are reused for the next post, which starts hidden again.
-    document.querySelectorAll(':is(body, [role="main"], [role="dialog"])[data-lang-shown]').forEach((el) => delete el.dataset.langShown);
+    if (key === postKey()) return;
+    key = postKey();
+    // Facebook reuses nodes for the next post, which starts hidden again.
+    document.querySelectorAll("[data-lang-shown]").forEach((el) => delete el.dataset.langShown);
   });
   page.watch(comments);
   page.watch(posts);
