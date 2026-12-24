@@ -1,0 +1,104 @@
+{
+  "extName": {
+    "message": "Lặng – Focus Mode"
+  },
+  "extDescription": {
+    "message": "Ẩn bình luận, bài gợi ý, Reels và tin liên quan trên báo mạng và mạng xã hội để bạn tập trung hơn."
+  },
+  "toggleCommand": {
+    "message": "Bật/tắt Lặng"
+  },
+  "showComments": {
+    "message": "Hiện bình luận"
+  },
+  "postHidden": {
+    "message": "Đã ẩn bài không follow"
+  },
+  "show": {
+    "message": "Hiện"
+  },
+  "all": {
+    "message": "Mọi trang"
+  },
+  "stateHidden": {
+    "message": "ẩn"
+  },
+  "stateShown": {
+    "message": "hiện"
+  },
+  "pause": {
+    "message": "Tạm tắt 5 phút"
+  },
+  "resume": {
+    "message": "Bật lại ngay"
+  },
+  "pauseLeft": {
+    "message": "Đang tạm tắt, còn $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "4:59"
+      }
+    }
+  },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "unsupported": {
+    "message": "Lặng không thay đổi trang này."
+  },
+  "allow": {
+    "message": "Cho phép"
+  },
+  "accessMissing": {
+    "message": "Lặng cần quyền truy cập một số trang để hoạt động."
+  },
+  "accessReload": {
+    "message": "Cho phép xong, hãy tải lại các trang đang mở."
+  },
+  "accessOk": {
+    "message": "Đã cho phép"
+  },
+  "accessNo": {
+    "message": "Chưa có quyền"
+  },
+  "item_comments": {
+    "message": "Bình luận"
+  },
+  "item_related": {
+    "message": "Tin liên quan, đọc nhiều"
+  },
+  "item_notFollowing": {
+    "message": "Bài không follow"
+  },
+  "item_reels": {
+    "message": "Reels"
+  },
+  "hint_comments": {
+    "message": "Tại chỗ đó có nút \"Hiện bình luận\"."
+  },
+  "hint_related": {
+    "message": "Chỉ trong trang bài viết."
+  },
+  "hint_notFollowing": {
+    "message": "Chỉ ở feed trang chủ. Mỗi bài thu lại thành một dòng, bấm để mở."
+  },
+  "hint_reels": {
+    "message": "Dải Reels và lối tắt ở menu."
+  },
+  "optionsIntro": {
+    "message": "Mục được đánh dấu sẽ bị ẩn. Thay đổi có tác dụng ngay ở các tab đang mở."
+  },
+  "shortcutTitle": {
+    "message": "Phím tắt"
+  },
+  "shortcutNone": {
+    "message": "chưa đặt"
+  },
+  "shortcutHelp": {
+    "message": "Bật/tắt Lặng trên mọi trang. Muốn đổi: Firefox: about:addons → bánh răng → Quản lý phím tắt tiện ích. Chrome: chrome://extensions/shortcuts."
+  },
+  "privacy": {
+    "message": "Lặng không thu thập gì và không gọi mạng. Cài đặt do trình duyệt lưu."
+  }
+}

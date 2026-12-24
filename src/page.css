@@ -1,0 +1,11 @@
+.lang-ui { font: 13px/1.4 system-ui, sans-serif !important; letter-spacing: normal !important; text-transform: none !important; }
+button.lang-button {
+  all: unset; box-sizing: border-box; display: inline-block; cursor: pointer; margin: 12px 0; padding: 7px 14px;
+  border: 1px solid rgb(128 128 128 / .45); border-radius: 999px; color: #57606a; background: transparent;
+}
+button.lang-button:hover { background: rgb(128 128 128 / .15); }
+button.lang-button:focus-visible { outline: 2px solid #4f7f78; outline-offset: 2px; }
+.lang-bar { padding: 6px 14px; color: #6b7280; }
+.lang-bar button.lang-button { margin: 0; padding: 2px 4px; border: 0; border-radius: 4px; text-decoration: underline; color: inherit; }
+/* Facebook and Reddit mark their dark theme on <html>. */
+html:is(.__fb-dark-mode, .theme-dark) button.lang-button, html:is(.__fb-dark-mode, .theme-dark) .lang-bar { color: #b0b3b8; }

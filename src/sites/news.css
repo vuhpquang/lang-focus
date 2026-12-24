@@ -1,0 +1,23 @@
+/* Comments: the block, and the comment counts in lists. The empty pop-ups of Tuổi Trẻ and Thanh Niên
+   are left alone: the pages open them themselves. */
+html[data-lang-hide~="comments"][data-lang-site="vnexpress"] :is(#box_comment_vne, .box_comment_vne, .count_cmt, .txt_num_comment),
+html[data-lang-hide~="comments"][data-lang-site="tuoitre"] #detail_comment,
+html[data-lang-hide~="comments"][data-lang-site="thanhnien"] :is(#detail_comment, .detail__comment:not(#popupFormComment *)),
+html[data-lang-hide~="comments"][data-lang-site="dantri"] :is(section#comment, .article-total-comment) {
+  display: none !important;
+}
+
+/* Related and most read. The "related" token is only set on article pages (page.js). */
+html[data-lang-hide~="related"][data-lang-site="vnexpress"] :is(
+  .box-tinlienquanv2, #box_topview_detail, .box-xemnhieunhat, #detail_cungchuyenmuc,
+  .page-detail .sidebar-2 .box-category:has(.item-news):not(:has(.banner-ads))),
+html[data-lang-hide~="related"][data-lang-site="tuoitre"] :is(
+  .detail__related, .kbwscwl-relatedbox, #tto_chude_web, #tto_news_same, #tto_docthem_web, #cate_stat_tto_most_views),
+html[data-lang-hide~="related"][data-lang-site="thanhnien"] :is(
+  #box-detail-related, [id^="tn_detail_foryou"], [id^="tn_detail_tindocnhieu"], [id^="tn_detail_cothebanquantam"], .list__stream),
+html[data-lang-hide~="related"][data-lang-site="dantri"] main:has(#articleContent) :is(
+  section:not(:has(#articleContent)):has(> .dt-bg-common-background > article),
+  article:not(#articleContent):has(> article),
+  section.dt-col-span-2:has(article)) {
+  display: none !important;
+}

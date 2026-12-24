@@ -1,0 +1,13 @@
+/* The labelled comments are hidden at once; facebook.js then hides the whole block around them
+   (data-lang-comments). data-lang-shown = the user asked to see the comments of that post. */
+html[data-lang-hide~="comments"] :is(
+  [role="article"][aria-label^="Comment by"], [role="article"][aria-label^="Reply by"],
+  [role="article"][aria-label^="Bình luận "], [role="article"][aria-label^="Phản hồi "],
+  [data-lang-comments]):not([data-lang-shown] *),
+html[data-lang-hide~="notFollowing"] [data-lang-collapsed] > :not(.lang-bar),
+html[data-lang-hide~="reels"] [data-lang-reels],
+html[data-lang-hide~="reels"] [role="navigation"] :is(a[href^="/reel/"], a[href^="https://www.facebook.com/reel/"], li:not(:has(li)):has(a[href*="/reel/"])) {
+  display: none !important;
+}
+html:not([data-lang-hide~="notFollowing"]) .lang-bar { display: none !important; }
+.lang-bar { border-radius: 8px; background: rgb(128 128 128 / .1); margin-bottom: 8px; }

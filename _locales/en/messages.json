@@ -1,0 +1,104 @@
+{
+  "extName": {
+    "message": "Lặng – Focus Mode"
+  },
+  "extDescription": {
+    "message": "Hides comments, suggested posts, Reels and related news on news sites and social networks, so you can read in peace."
+  },
+  "toggleCommand": {
+    "message": "Turn Lặng on or off"
+  },
+  "showComments": {
+    "message": "Show comments"
+  },
+  "postHidden": {
+    "message": "Hidden: post you don't follow"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "all": {
+    "message": "Everywhere"
+  },
+  "stateHidden": {
+    "message": "hidden"
+  },
+  "stateShown": {
+    "message": "shown"
+  },
+  "pause": {
+    "message": "Pause for 5 minutes"
+  },
+  "resume": {
+    "message": "Resume now"
+  },
+  "pauseLeft": {
+    "message": "Paused, $TIME$ left",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "4:59"
+      }
+    }
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "unsupported": {
+    "message": "Lặng doesn't change this page."
+  },
+  "allow": {
+    "message": "Allow access"
+  },
+  "accessMissing": {
+    "message": "Lặng needs access to some sites to work."
+  },
+  "accessReload": {
+    "message": "Reload pages that are already open after allowing access."
+  },
+  "accessOk": {
+    "message": "Allowed"
+  },
+  "accessNo": {
+    "message": "No access"
+  },
+  "item_comments": {
+    "message": "Comments"
+  },
+  "item_related": {
+    "message": "Related and most read"
+  },
+  "item_notFollowing": {
+    "message": "Posts you don't follow"
+  },
+  "item_reels": {
+    "message": "Reels"
+  },
+  "hint_comments": {
+    "message": "A \"Show comments\" button stays in their place."
+  },
+  "hint_related": {
+    "message": "On article pages only."
+  },
+  "hint_notFollowing": {
+    "message": "On the home feed only. Each one shrinks to a line you can open."
+  },
+  "hint_reels": {
+    "message": "The Reels strip and the menu shortcut."
+  },
+  "optionsIntro": {
+    "message": "Ticked items are hidden. Changes apply right away to open tabs."
+  },
+  "shortcutTitle": {
+    "message": "Keyboard shortcut"
+  },
+  "shortcutNone": {
+    "message": "not set"
+  },
+  "shortcutHelp": {
+    "message": "Turns Lặng on or off everywhere. To change it: Firefox: about:addons → gear → Manage Extension Shortcuts. Chrome: chrome://extensions/shortcuts."
+  },
+  "privacy": {
+    "message": "Lặng collects nothing and makes no network requests. Settings are stored by your browser."
+  }
+}

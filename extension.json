@@ -1,0 +1,10 @@
+{
+  "package": "lang-focus",
+  "files": [
+    "src",
+    "icons",
+    "_locales"
+  ],
+  "minimumChromeVersion": "111",
+  "chromeWebStoreId": ""
+}

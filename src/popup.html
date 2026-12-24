@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Lặng</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="popup">
+    <label class="row"><h1>Lặng</h1><span class="end"><span class="muted" data-i18n="all"></span><input id="enabled" type="checkbox" class="switch" /></span></label>
+    <div id="access" class="notice" hidden>
+      <p data-i18n="accessMissing"></p>
+      <button id="allow" class="btn primary" type="button" data-i18n="allow"></button>
+    </div>
+    <section id="site"></section>
+    <div id="paused" class="muted" role="status" hidden></div>
+    <div class="row">
+      <button id="pause" class="btn" type="button"></button>
+      <button id="settings" class="btn" type="button" data-i18n="settings"></button>
+    </div>
+    <script src="config.js"></script>
+    <script src="store.js"></script>
+    <script src="ui.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
